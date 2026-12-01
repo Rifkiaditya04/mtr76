@@ -329,7 +329,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="h-screen overflow-hidden bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
       {toast.show && (
         <div className="fixed top-5 right-5 z-50 animate-bounce bg-slate-900 border border-indigo-500/50 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
@@ -397,7 +397,7 @@ export default function App() {
       </nav>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-4 lg:p-8 max-w-7xl mx-auto w-full">
+      <main className={`flex-1 min-h-0 p-4 lg:p-8 max-w-7xl mx-auto w-full ${activeTab === 'dashboard' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
         {activeTab === 'dashboard' && <DashboardView shipments={shipments} setActiveTab={setActiveTab} setSelectedReceipt={setSelectedReceipt} />}
         {activeTab === 'input' && <InputShippingView shipments={shipments} setShipments={setShipments} customers={customers} setCustomers={setCustomers} settings={settings} setSelectedReceipt={setSelectedReceipt} showToast={showToast} initialData={quickInputData} setInitialData={setQuickInputData} />}
         {activeTab === 'shipments' && <ShipmentsListView shipments={shipments} setShipments={setShipments} customers={customers} setCustomers={setCustomers} setSelectedReceipt={setSelectedReceipt} showToast={showToast} viewState={shipmentListState} setViewState={setShipmentListState} />}
@@ -418,11 +418,10 @@ function DashboardView({ shipments, setActiveTab, setSelectedReceipt }) {
   const todayShipments = shipments.filter(s => s.date === todayStr);
   const totalPackagesToday = todayShipments.length;
   const totalRevenueToday = todayShipments.reduce((sum, s) => sum + (Number(s.shippingCost) || 0), 0);
-  const totalRevenueAll = shipments.reduce((sum, s) => sum + (Number(s.shippingCost) || 0), 0);
 
   return (
-    <div className="space-y-6">
-      <div className="bg-gradient-to-r from-indigo-900/50 via-slate-900 to-slate-900 border border-indigo-500/20 rounded-2xl p-6 relative overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col gap-6">
+      <div className="shrink-0 bg-gradient-to-r from-indigo-900/50 via-slate-900 to-slate-900 border border-indigo-500/20 rounded-2xl p-6 relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
@@ -439,7 +438,7 @@ function DashboardView({ shipments, setActiveTab, setSelectedReceipt }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Paket Hari Ini</p>
@@ -473,19 +472,9 @@ function DashboardView({ shipments, setActiveTab, setSelectedReceipt }) {
           </div>
         </div>
 
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Pendapatan</p>
-            <h3 className="text-2xl font-extrabold text-white mt-2">Rp {totalRevenueAll.toLocaleString('id-ID')}</h3>
-            <p className="text-xs text-indigo-400 mt-1">Akumulasi keseluruhan</p>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-            <FileText className="w-6 h-6" />
-          </div>
-        </div>
       </div>
 
-      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-lg">
+      <div className="min-h-0 flex-1 overflow-y-auto bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-lg">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-bold text-white">Pengiriman Terbaru Hari Ini</h3>
           <button
