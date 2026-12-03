@@ -1464,6 +1464,8 @@ function ReportsView({ shipments, setShipments, showToast }) {
     return sum + (cost - calo - st);
   }, 0);
 
+  const totalSTDriver = filteredShipments.reduce((sum, s) => sum + (Number(s.st) || 0), 0);
+
   const exportToExcel = () => {
     let csvContent = "data:text/csv;charset=utf-8,";
     csvContent += "No Resi,Tanggal,Pengirim,Penerima,Tujuan,Ongkos Kirim,Calo,ST,Sopir,Pendapatan Bersih\n";
@@ -1578,7 +1580,7 @@ function ReportsView({ shipments, setShipments, showToast }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-5">
             <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Pendapatan (Kotor)</p>
             <h3 className="text-3xl font-extrabold text-white mt-1">Rp {totalRevenue.toLocaleString('id-ID')}</h3>
@@ -1589,6 +1591,12 @@ function ReportsView({ shipments, setShipments, showToast }) {
             <p className="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Total Pendapatan Bersih (Ongkir - Calo - ST)</p>
             <h3 className="text-3xl font-extrabold text-emerald-400 mt-1">Rp {totalNetIncome.toLocaleString('id-ID')}</h3>
             <p className="text-xs text-emerald-400 mt-1">Akumulasi bersih setelah dikurangi Calo dan ST</p>
+          </div>
+
+          <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-5">
+            <p className="text-xs uppercase tracking-wider text-amber-400 font-semibold">Total ST Sopir</p>
+            <h3 className="text-3xl font-extrabold text-amber-400 mt-1">Rp {totalSTDriver.toLocaleString('id-ID')}</h3>
+            <p className="text-xs text-amber-400 mt-1">Akumulasi ST dari transaksi dalam filter</p>
           </div>
         </div>
 
