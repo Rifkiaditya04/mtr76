@@ -1296,7 +1296,7 @@ function CustomersView({ customers, setCustomers, shipments, showToast, setActiv
           />
         </div>
 
-        <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">
+        <div className="space-y-2 pr-1">
           {filteredCustomers.length === 0 ? (
             <div className="text-center py-8 text-slate-500 text-xs">Pelanggan tidak ditemukan.</div>
           ) : (
