@@ -329,7 +329,7 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen overflow-hidden bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="fixed inset-0 h-[100dvh] w-full overflow-hidden overscroll-none bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
       {toast.show && (
         <div className="fixed top-5 right-5 z-50 animate-bounce bg-slate-900 border border-indigo-500/50 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
@@ -338,7 +338,7 @@ export default function App() {
       )}
 
       {/* Top Navbar */}
-      <header className="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 lg:px-8 py-3 flex items-center justify-between">
+      <header className="shrink-0 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 z-40 px-4 lg:px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-md shadow-indigo-600/30">
             <Truck className="w-5 h-5 text-white" />
@@ -366,7 +366,7 @@ export default function App() {
       </header>
 
       {/* Navigation Tabs */}
-      <nav className="bg-slate-900/50 backdrop-blur border-b border-slate-800/80 px-4 lg:px-8 overflow-x-auto scrollbar-none">
+      <nav className="shrink-0 bg-slate-900/50 backdrop-blur border-b border-slate-800/80 px-4 lg:px-8 overflow-x-auto scrollbar-none">
         <div className="flex space-x-1 sm:space-x-2 py-2">
           {[
             { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -397,13 +397,15 @@ export default function App() {
       </nav>
 
       {/* Main Content Area */}
-      <main className={`flex-1 min-h-0 p-4 lg:p-8 max-w-7xl mx-auto w-full ${activeTab === 'dashboard' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
-        {activeTab === 'dashboard' && <DashboardView shipments={shipments} setActiveTab={setActiveTab} setSelectedReceipt={setSelectedReceipt} />}
-        {activeTab === 'input' && <InputShippingView shipments={shipments} setShipments={setShipments} customers={customers} setCustomers={setCustomers} settings={settings} setSelectedReceipt={setSelectedReceipt} showToast={showToast} initialData={quickInputData} setInitialData={setQuickInputData} />}
-        {activeTab === 'shipments' && <ShipmentsListView shipments={shipments} setShipments={setShipments} customers={customers} setCustomers={setCustomers} setSelectedReceipt={setSelectedReceipt} showToast={showToast} viewState={shipmentListState} setViewState={setShipmentListState} />}
-        {activeTab === 'customers' && <CustomersView customers={customers} setCustomers={setCustomers} shipments={shipments} showToast={showToast} setActiveTab={setActiveTab} setQuickInputData={setQuickInputData} />}
-        {activeTab === 'reports' && <ReportsView shipments={shipments} setShipments={setShipments} showToast={showToast} />}
-        {activeTab === 'settings' && <SettingsView settings={settings} setSettings={setSettings} adminCredentials={adminCredentials} setAdminCredentials={setAdminCredentials} showToast={showToast} />}
+      <main className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y p-4 lg:p-8">
+        <div className="max-w-7xl mx-auto w-full">
+          {activeTab === 'dashboard' && <DashboardView shipments={shipments} setActiveTab={setActiveTab} setSelectedReceipt={setSelectedReceipt} />}
+          {activeTab === 'input' && <InputShippingView shipments={shipments} setShipments={setShipments} customers={customers} setCustomers={setCustomers} settings={settings} setSelectedReceipt={setSelectedReceipt} showToast={showToast} initialData={quickInputData} setInitialData={setQuickInputData} />}
+          {activeTab === 'shipments' && <ShipmentsListView shipments={shipments} setShipments={setShipments} customers={customers} setCustomers={setCustomers} setSelectedReceipt={setSelectedReceipt} showToast={showToast} viewState={shipmentListState} setViewState={setShipmentListState} />}
+          {activeTab === 'customers' && <CustomersView customers={customers} setCustomers={setCustomers} shipments={shipments} showToast={showToast} setActiveTab={setActiveTab} setQuickInputData={setQuickInputData} />}
+          {activeTab === 'reports' && <ReportsView shipments={shipments} setShipments={setShipments} showToast={showToast} />}
+          {activeTab === 'settings' && <SettingsView settings={settings} setSettings={setSettings} adminCredentials={adminCredentials} setAdminCredentials={setAdminCredentials} showToast={showToast} />}
+        </div>
       </main>
 
       {selectedReceipt && (
@@ -420,7 +422,8 @@ function DashboardView({ shipments, setActiveTab, setSelectedReceipt }) {
   const totalRevenueToday = todayShipments.reduce((sum, s) => sum + (Number(s.shippingCost) || 0), 0);
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-6">
+    <div className="flex min-h-full flex-col gap-6">
+      <div className="sticky top-0 z-20 flex flex-col gap-6 bg-slate-950 pb-1">
       <div className="shrink-0 bg-gradient-to-r from-indigo-900/50 via-slate-900 to-slate-900 border border-indigo-500/20 rounded-2xl p-6 relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -474,7 +477,11 @@ function DashboardView({ shipments, setActiveTab, setSelectedReceipt }) {
 
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-lg">
+      </div>
+
+      </div>
+
+      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-lg">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-bold text-white">Pengiriman Terbaru Hari Ini</h3>
           <button
