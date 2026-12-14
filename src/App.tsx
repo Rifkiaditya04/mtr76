@@ -862,6 +862,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Kota/Zona Tujuan *</label>
               <select
+                autoComplete="off"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.destinationCity}
                 onChange={(e) => setFormData(prev => ({ ...prev, destinationCity: e.target.value }))}
@@ -875,6 +876,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Jenis Layanan *</label>
               <select
+                autoComplete="off"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.serviceType}
                 onChange={(e) => setFormData(prev => ({ ...prev, serviceType: e.target.value }))}
@@ -889,6 +891,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Status Pembayaran *</label>
               <select
+                autoComplete="off"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.paymentStatus}
                 onChange={(e) => setFormData(prev => ({ ...prev, paymentStatus: e.target.value }))}
@@ -903,6 +906,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Berat (kg) - Opsional</label>
               <input
+                autoComplete="off"
                 type="number"
                 step="0.1"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -915,6 +919,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Colli (Koli)</label>
               <input
+                autoComplete="off"
                 type="number"
                 min="1"
                 step="1"
@@ -928,6 +933,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Panjang (cm)</label>
               <input
+                autoComplete="off"
                 type="number"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="P (cm)"
@@ -939,6 +945,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Lebar (cm)</label>
               <input
+                autoComplete="off"
                 type="number"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="L (cm)"
@@ -950,6 +957,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Tinggi (cm)</label>
               <input
+                autoComplete="off"
                 type="number"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="T (cm)"
@@ -965,6 +973,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
                 Ongkos Kirim (Rp) {settings.autoCalculate ? <span className="text-indigo-400 font-normal">(Auto-hitung)</span> : <span className="text-amber-400 font-normal">(Manual)</span>}
               </label>
               <input
+                autoComplete="off"
                 type="number"
                 required
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white font-bold text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -977,6 +986,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Calo (Rp) - Opsional</label>
               <input
+                autoComplete="off"
                 type="number"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Biaya Calo"
@@ -988,6 +998,7 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">LB (Keterangan) - Opsional</label>
               <input
+                autoComplete="off"
                 type="text"
                 className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Contoh: Fragile"
