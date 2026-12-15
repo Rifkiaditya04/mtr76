@@ -902,60 +902,52 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-2">
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Berat (kg) - Opsional</label>
-              <input
-                type="number"
-                step="0.1"
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <textarea rows="1" inputMode="decimal"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="Contoh: 2.5"
                 value={formData.weight}
-                onChange={(e) => setFormData(prev => ({ ...prev, weight: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, weight: e.target.value }))}>
+              </textarea>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Colli (Koli)</label>
-              <input
-                type="number"
-                min="1"
-                step="1"
+              <textarea rows="1" inputMode="numeric"
                 required
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 value={formData.colli}
-                onChange={(e) => setFormData(prev => ({ ...prev, colli: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, colli: e.target.value }))}>
+              </textarea>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Panjang (cm)</label>
-              <input
-                type="number"
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <textarea rows="1" inputMode="numeric"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="P (cm)"
                 value={formData.length}
-                onChange={(e) => setFormData(prev => ({ ...prev, length: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, length: e.target.value }))}>
+              </textarea>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Lebar (cm)</label>
-              <input
-                type="number"
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <textarea rows="1" inputMode="numeric"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="L (cm)"
                 value={formData.width}
-                onChange={(e) => setFormData(prev => ({ ...prev, width: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, width: e.target.value }))}>
+              </textarea>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Tinggi (cm)</label>
-              <input
-                type="number"
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <textarea rows="1" inputMode="numeric"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="T (cm)"
                 value={formData.height}
-                onChange={(e) => setFormData(prev => ({ ...prev, height: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, height: e.target.value }))}>
+              </textarea>
             </div>
           </div>
 
@@ -964,36 +956,33 @@ function InputShippingView({ shipments, setShipments, customers, setCustomers, s
               <label className="block text-xs font-medium text-slate-300 mb-1">
                 Ongkos Kirim (Rp) {settings.autoCalculate ? <span className="text-indigo-400 font-normal">(Auto-hitung)</span> : <span className="text-amber-400 font-normal">(Manual)</span>}
               </label>
-              <input
-                type="number"
+              <textarea rows="1" inputMode="numeric"
                 required
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white font-bold text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white font-bold text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="Total Ongkir"
                 value={formData.shippingCost}
-                onChange={(e) => setFormData(prev => ({ ...prev, shippingCost: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, shippingCost: e.target.value }))}>
+              </textarea>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Calo (Rp) - Opsional</label>
-              <input
-                type="number"
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <textarea rows="1" inputMode="numeric"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="Biaya Calo"
                 value={formData.calo}
-                onChange={(e) => setFormData(prev => ({ ...prev, calo: e.target.value }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, calo: e.target.value }))}>
+              </textarea>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">LB (Keterangan) - Opsional</label>
-              <input
-                type="text"
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <textarea rows="1"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 placeholder="Contoh: Fragile"
                 value={formData.lb}
-                onChange={(e) => setFormData(prev => ({ ...prev, lb: formatEYD(e.target.value) }))}
-              />
+                onChange={(e) => setFormData(prev => ({ ...prev, lb: formatEYD(e.target.value) }))}>
+              </textarea>
             </div>
           </div>
         </div>
@@ -1659,15 +1648,14 @@ function ReportsView({ shipments, setShipments, showToast }) {
                       </td>
                       <td className="p-3">
                         <div className="flex items-center gap-1.5">
-                          <input
-                            type="text"
+                          <textarea rows="1"
                             className={`w-28 px-2 py-1 bg-slate-800 border rounded text-white text-xs focus:ring-1 focus:ring-indigo-500 ${
                               isSopirEmpty ? 'border-amber-500 bg-amber-500/20 text-amber-200 font-semibold' : 'border-slate-700'
                             }`}
                             value={item.sopir ?? ''}
                             placeholder="Nama sopir..."
-                            onChange={(e) => handleUpdateField(item.firebaseId, item.id, 'sopir', formatEYD(e.target.value))}
-                          />
+                            onChange={(e) => handleUpdateField(item.firebaseId, item.id, 'sopir', formatEYD(e.target.value))}>
+                          </textarea>
                           {isSopirEmpty && (
                             <span title="Peringatan: Nama sopir belum diisi!" className="text-amber-400 animate-bounce flex items-center">
                               <AlertTriangle className="w-4 h-4" />
